@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agricultural Waste - Environmental Impact Analysis</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        /* Fade Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease;
+        }
+
+        /* Cards */
+        .card {
+            transition: 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        /* Progress bar */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            width: 0%;
+            z-index: 9999;
+            background: linear-gradient(to right, #16a34a, #059669);
+        }
+
+        /* Navbar glass */
+        .glass {
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(10px);
+        }
+
+        .dark .glass {
+            background: rgba(17,24,39,0.75);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #16a34a;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+
+<body class="bg-white dark:bg-gray-900 text-black dark:text-white transition-all duration-300">
+
+<!-- Progress Bar -->
+<div id="progress-bar"></div>
+
+<!-- Navbar -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex justify-between items-center h-16">
+
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <i data-lucide="leaf" class="text-green-600 w-8 h-8"></i>
+                <h1 class="font-bold text-2xl">EcoWaste</h1>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-6">
+                <a href="#hero" class="hover:text-green-600">Home</a>
+                <a href="#about" class="hover:text-green-600">About</a>
+                <a href="#impact" class="hover:text-green-600">Impact</a>
+                <a href="#solutions" class="hover:text-green-600">Solutions</a>
+
+                <button id="theme-toggle" aria-label="Toggle Theme">
+                    <i data-lucide="moon" id="theme-icon" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Button -->
+            <button id="mobile-btn" class="md:hidden">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden flex flex-col gap-4 pb-4">
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#impact">Impact</a>
+            <a href="#solutions">Solutions</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section id="hero" class="min-h-screen flex items-center justify-center text-center bg-gradient-to-br from-green-100 to-emerald-200 dark:from-gray-900 dark:to-green-900 px-6">
+    <div class="fade-in">
+        <div class="flex justify-center mb-6">
+            <div class="bg-white dark:bg-gray-800 p-4 rounded-full shadow-lg">
+                <i data-lucide="leaf" class="w-16 h-16 text-green-600"></i>
+            </div>
+        </div>
+
+        <h1 class="text-5xl md:text-7xl font-bold mb-6">
+            Agricultural Waste
+        </h1>
+
+        <p class="text-2xl md:text-4xl mb-6 text-gray-700 dark:text-gray-300">
+            Environmental Impact Analysis
+        </p>
+
+        <p class="max-w-3xl mx-auto text-lg text-gray-600 dark:text-gray-400">
+            Understanding the impact of agricultural waste on our environment
+            and exploring sustainable solutions.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="#about"
+               class="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-lg font-semibold transition">
+                Explore
+            </a>
+
+            <a href="#impact"
+               class="border-2 border-green-600 px-8 py-4 rounded-lg font-semibold hover:bg-green-100 dark:hover:bg-green-800 transition">
+                Learn More
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- About -->
+<section id="about" class="py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+
+        <div class="text-center mb-16">
+            <h2 class="text-5xl font-bold mb-6">What is Agricultural Waste?</h2>
+
+            <p class="max-w-3xl mx-auto text-gray-600 dark:text-gray-400 text-lg">
+                Agricultural waste refers to residues and by-products generated
+                from farming and agro-processing activities.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <!-- Card -->
+            <div class="card p-6 rounded-2xl border bg-white dark:bg-gray-800">
+                <i data-lucide="sprout" class="w-10 h-10 text-green-600 mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">Crop Residues</h3>
+                <p class="text-gray-600 dark:text-gray-400">
+                    Rice straw, wheat straw, corn stalks.
+                </p>
+            </div>
+
+            <div class="card p-6 rounded-2xl border bg-white dark:bg-gray-800">
+                <i data-lucide="droplets" class="w-10 h-10 text-green-600 mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">Animal Waste</h3>
+                <p class="text-gray-600 dark:text-gray-400">
+                    Cow dung, manure, poultry litter.
+                </p>
+            </div>
+
+            <div class="card p-6 rounded-2xl border bg-white dark:bg-gray-800">
+                <i data-lucide="factory" class="w-10 h-10 text-green-600 mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">Agro Processing</h3>
+                <p class="text-gray-600 dark:text-gray-400">
+                    Rice husk, bagasse, fruit peels.
+                </p>
+            </div>
+
+            <div class="card p-6 rounded-2xl border bg-white dark:bg-gray-800">
+                <i data-lucide="leaf" class="w-10 h-10 text-green-600 mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">Plant Matter</h3>
+                <p class="text-gray-600 dark:text-gray-400">
+                    Leaves, stems, shells and husks.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Impact -->
+<section id="impact" class="py-20 bg-green-50 dark:bg-gray-800 px-6">
+    <div class="max-w-7xl mx-auto">
+
+        <div class="text-center mb-16">
+            <h2 class="text-5xl font-bold mb-6">Environmental Impact</h2>
+
+            <p class="text-lg text-gray-600 dark:text-gray-400">
+                Improper agricultural waste management causes severe environmental damage.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <div class="card bg-white dark:bg-gray-900 p-6 rounded-2xl">
+                <i data-lucide="wind" class="w-10 h-10 text-gray-700 mb-4"></i>
+                <h3 class="font-bold text-xl mb-3">Air Pollution</h3>
+                <p class="text-gray-600 dark:text-gray-400">
+                    Burning crop residues releases harmful gases.
+                </p>
+            </div>
+
+            <div class="card bg-white dark:bg-gray-900 p-6 rounded-2xl">
+                <i data-lucide="droplets" class="w-10 h-10 text-blue-600 mb-4"></i>
+                <h3 class="font-bold text-xl mb-3">Water Pollution</h3>
+                <p class="text-gray-600 dark:text-gray-400">
+                    Agricultural runoff contaminates water bodies.
+                </p>
+            </div>
+
+            <div class="card bg-white dark:bg-gray-900 p-6 rounded-2xl">
+                <i data-lucide="mountain" class="w-10 h-10 text-orange-500 mb-4"></i>
+                <h3 class="font-bold text-xl mb-3">Soil Damage</h3>
+                <p class="text-gray-600 dark:text-gray-400">
+                    Waste disposal reduces soil fertility.
+                </p>
+            </div>
+
+            <div class="card bg-white dark:bg-gray-900 p-6 rounded-2xl">
+                <i data-lucide="thermometer" class="w-10 h-10 text-red-500 mb-4"></i>
+                <h3 class="font-bold text-xl mb-3">Climate Change</h3>
+                <p class="text-gray-600 dark:text-gray-400">
+                    Methane and CO₂ emissions increase global warming.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Solutions -->
+<section id="solutions" class="py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+
+        <div class="text-center mb-16">
+            <h2 class="text-5xl font-bold mb-6">Waste Management Solutions</h2>
+
+            <p class="text-lg text-gray-600 dark:text-gray-400">
+                Sustainable technologies help transform waste into resources.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+
+            <div class="card p-8 rounded-2xl border bg-white dark:bg-gray-800">
+                <i data-lucide="zap" class="w-12 h-12 text-green-600 mb-4"></i>
+                <h3 class="text-2xl font-bold mb-4">Biogas Production</h3>
+                <p class="text-gray-600 dark:text-gray-400">
+                    Organic waste can generate renewable energy.
+                </p>
+            </div>
+
+            <div class="card p-8 rounded-2xl border bg-white dark:bg-gray-800">
+                <i data-lucide="recycle" class="w-12 h-12 text-green-600 mb-4"></i>
+                <h3 class="text-2xl font-bold mb-4">Composting</h3>
+                <p class="text-gray-600 dark:text-gray-400">
+                    Compost improves soil fertility naturally.
+                </p>
+            </div>
+
+            <div class="card p-8 rounded-2xl border bg-white dark:bg-gray-800">
+                <i data-lucide="leaf" class="w-12 h-12 text-green-600 mb-4"></i>
+                <h3 class="text-2xl font-bold mb-4">Organic Fertilizer</h3>
+                <p class="text-gray-600 dark:text-gray-400">
+                    Agricultural waste creates nutrient-rich fertilizer.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-black text-white py-10">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+
+        <div class="flex justify-center items-center gap-2 mb-4">
+            <i data-lucide="leaf" class="text-green-500 w-8 h-8"></i>
+            <h2 class="text-2xl font-bold">EcoWaste</h2>
+        </div>
+
+        <p class="text-gray-400 mb-6">
+            Building a greener and cleaner future through sustainable agriculture.
+        </p>
+
+        <p class="text-gray-500 text-sm">
+            © <span id="year"></span> EcoWaste. All rights reserved.
+        </p>
+
+    </div>
+</footer>
+
+<!-- JavaScript -->
+<script>
+
+    // Initialize icons
+    lucide.createIcons();
+
+    // Current Year
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+    // Navbar Effect
+    const navbar = document.getElementById("navbar");
+
+    window.addEventListener("scroll", () => {
+
+        if (window.scrollY > 50) {
+            navbar.classList.add("glass", "shadow-lg");
+        } else {
+            navbar.classList.remove("glass", "shadow-lg");
+        }
+
+        // Progress bar
+        const scrollTop = window.scrollY;
+        const docHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress = (scrollTop / docHeight) * 100;
+
+        document.getElementById("progress-bar").style.width =
+            progress + "%";
+    });
+
+    // Dark Mode
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+
+    // Load saved theme
+    if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.classList.add("dark");
+        themeIcon.setAttribute("data-lucide", "sun");
+    }
+
+    themeToggle.addEventListener("click", () => {
+
+        document.documentElement.classList.toggle("dark");
+
+        if (document.documentElement.classList.contains("dark")) {
+            localStorage.setItem("theme", "dark");
+            themeIcon.setAttribute("data-lucide", "sun");
+        } else {
+            localStorage.setItem("theme", "light");
+            themeIcon.setAttribute("data-lucide", "moon");
+        }
+
+        lucide.createIcons();
+    });
+
+    // Mobile Menu
+    const mobileBtn = document.getElementById("mobile-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    mobileBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+    });
+
+</script>
+
+</body>
+</html>
